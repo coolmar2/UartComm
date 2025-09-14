@@ -1,0 +1,1484 @@
+TimeQuest Timing Analyzer report for uart_tx
+Tue Sep 24 10:31:26 2024
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'CLK_IN'
+ 12. Slow Model Setup: 'clock_div:inst|clk_div_sig'
+ 13. Slow Model Hold: 'CLK_IN'
+ 14. Slow Model Hold: 'clock_div:inst|clk_div_sig'
+ 15. Slow Model Minimum Pulse Width: 'CLK_IN'
+ 16. Slow Model Minimum Pulse Width: 'clock_div:inst|clk_div_sig'
+ 17. Setup Times
+ 18. Hold Times
+ 19. Clock to Output Times
+ 20. Minimum Clock to Output Times
+ 21. Fast Model Setup Summary
+ 22. Fast Model Hold Summary
+ 23. Fast Model Recovery Summary
+ 24. Fast Model Removal Summary
+ 25. Fast Model Minimum Pulse Width Summary
+ 26. Fast Model Setup: 'CLK_IN'
+ 27. Fast Model Setup: 'clock_div:inst|clk_div_sig'
+ 28. Fast Model Hold: 'CLK_IN'
+ 29. Fast Model Hold: 'clock_div:inst|clk_div_sig'
+ 30. Fast Model Minimum Pulse Width: 'CLK_IN'
+ 31. Fast Model Minimum Pulse Width: 'clock_div:inst|clk_div_sig'
+ 32. Setup Times
+ 33. Hold Times
+ 34. Clock to Output Times
+ 35. Minimum Clock to Output Times
+ 36. Multicorner Timing Analysis Summary
+ 37. Setup Times
+ 38. Hold Times
+ 39. Clock to Output Times
+ 40. Minimum Clock to Output Times
+ 41. Setup Transfers
+ 42. Hold Transfers
+ 43. Report TCCS
+ 44. Report RSKM
+ 45. Unconstrained Paths
+ 46. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; uart_tx                                                           ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C20F484C7                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 16     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                                                 ;
++----------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------------------------+
+; Clock Name                 ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets                        ;
++----------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------------------------+
+; CLK_IN                     ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLK_IN }                     ;
+; clock_div:inst|clk_div_sig ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clock_div:inst|clk_div_sig } ;
++----------------------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Slow Model Fmax Summary                                                                                           ;
++------------+-----------------+----------------------------+-------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name                 ; Note                                                  ;
++------------+-----------------+----------------------------+-------------------------------------------------------+
+; 340.14 MHz ; 340.14 MHz      ; CLK_IN                     ;                                                       ;
+; 455.58 MHz ; 450.05 MHz      ; clock_div:inst|clk_div_sig ; limit due to high minimum pulse width violation (tch) ;
++------------+-----------------+----------------------------+-------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++-----------------------------------------------------+
+; Slow Model Setup Summary                            ;
++----------------------------+--------+---------------+
+; Clock                      ; Slack  ; End Point TNS ;
++----------------------------+--------+---------------+
+; CLK_IN                     ; -1.940 ; -15.744       ;
+; clock_div:inst|clk_div_sig ; -1.195 ; -15.867       ;
++----------------------------+--------+---------------+
+
+
++-----------------------------------------------------+
+; Slow Model Hold Summary                             ;
++----------------------------+--------+---------------+
+; Clock                      ; Slack  ; End Point TNS ;
++----------------------------+--------+---------------+
+; CLK_IN                     ; -2.701 ; -2.701        ;
+; clock_div:inst|clk_div_sig ; 0.445  ; 0.000         ;
++----------------------------+--------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++-----------------------------------------------------+
+; Slow Model Minimum Pulse Width Summary              ;
++----------------------------+--------+---------------+
+; Clock                      ; Slack  ; End Point TNS ;
++----------------------------+--------+---------------+
+; CLK_IN                     ; -1.631 ; -16.295       ;
+; clock_div:inst|clk_div_sig ; -0.611 ; -21.996       ;
++----------------------------+--------+---------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'CLK_IN'                                                                                                           ;
++--------+--------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                ; To Node                    ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+--------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+; -1.940 ; clock_div:inst|count[0]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.978      ;
+; -1.863 ; clock_div:inst|count[1]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.901      ;
+; -1.786 ; clock_div:inst|count[0]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.824      ;
+; -1.784 ; clock_div:inst|count[2]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.822      ;
+; -1.709 ; clock_div:inst|count[1]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.747      ;
+; -1.700 ; clock_div:inst|count[3]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.738      ;
+; -1.632 ; clock_div:inst|count[3]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.670      ;
+; -1.630 ; clock_div:inst|count[2]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.668      ;
+; -1.623 ; clock_div:inst|count[4]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.661      ;
+; -1.600 ; clock_div:inst|count[3]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.638      ;
+; -1.600 ; clock_div:inst|count[0]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.638      ;
+; -1.593 ; clock_div:inst|count[3]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.631      ;
+; -1.582 ; clock_div:inst|count[4]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.620      ;
+; -1.581 ; clock_div:inst|count[5]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.619      ;
+; -1.554 ; clock_div:inst|count[6]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.592      ;
+; -1.550 ; clock_div:inst|count[4]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.588      ;
+; -1.543 ; clock_div:inst|count[4]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.581      ;
+; -1.523 ; clock_div:inst|count[1]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.561      ;
+; -1.522 ; clock_div:inst|count[6]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.560      ;
+; -1.522 ; clock_div:inst|count[6]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.560      ;
+; -1.515 ; clock_div:inst|count[6]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.553      ;
+; -1.494 ; clock_div:inst|count[0]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 2.533      ;
+; -1.485 ; clock_div:inst|count[0]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.523      ;
+; -1.430 ; clock_div:inst|count[9]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.468      ;
+; -1.427 ; clock_div:inst|count[5]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.465      ;
+; -1.395 ; clock_div:inst|count[9]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.433      ;
+; -1.395 ; clock_div:inst|count[9]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.433      ;
+; -1.394 ; clock_div:inst|count[9]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.432      ;
+; -1.390 ; clock_div:inst|count[0]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.428      ;
+; -1.380 ; clock_div:inst|count[7]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.418      ;
+; -1.369 ; clock_div:inst|count[0]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.407      ;
+; -1.345 ; clock_div:inst|count[7]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.383      ;
+; -1.345 ; clock_div:inst|count[7]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.383      ;
+; -1.344 ; clock_div:inst|count[7]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.382      ;
+; -1.315 ; clock_div:inst|count[3]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 2.354      ;
+; -1.313 ; clock_div:inst|count[1]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.351      ;
+; -1.292 ; clock_div:inst|count[1]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.330      ;
+; -1.287 ; clock_div:inst|count[8]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.325      ;
+; -1.265 ; clock_div:inst|count[4]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 2.304      ;
+; -1.252 ; clock_div:inst|count[8]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.290      ;
+; -1.252 ; clock_div:inst|count[8]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.290      ;
+; -1.251 ; clock_div:inst|count[8]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.289      ;
+; -1.246 ; clock_div:inst|count[5]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.284      ;
+; -1.245 ; clock_div:inst|count[3]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.283      ;
+; -1.237 ; clock_div:inst|count[6]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 2.276      ;
+; -1.236 ; clock_div:inst|count[1]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 2.275      ;
+; -1.234 ; clock_div:inst|count[2]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.272      ;
+; -1.230 ; clock_div:inst|count[0]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.268      ;
+; -1.227 ; clock_div:inst|count[1]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.265      ;
+; -1.214 ; clock_div:inst|count[5]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.252      ;
+; -1.213 ; clock_div:inst|count[2]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.251      ;
+; -1.195 ; clock_div:inst|count[4]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.233      ;
+; -1.167 ; clock_div:inst|count[6]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.205      ;
+; -1.153 ; clock_div:inst|count[1]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.191      ;
+; -1.150 ; clock_div:inst|count[3]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.188      ;
+; -1.145 ; clock_div:inst|count[2]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 2.184      ;
+; -1.145 ; clock_div:inst|count[10] ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.183      ;
+; -1.136 ; clock_div:inst|count[2]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.174      ;
+; -1.110 ; clock_div:inst|count[10] ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.148      ;
+; -1.110 ; clock_div:inst|count[10] ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.148      ;
+; -1.109 ; clock_div:inst|count[10] ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.147      ;
+; -1.092 ; clock_div:inst|count[2]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.130      ;
+; -1.082 ; clock_div:inst|count[9]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.120      ;
+; -1.074 ; clock_div:inst|count[2]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.112      ;
+; -1.073 ; clock_div:inst|count[4]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.111      ;
+; -1.056 ; clock_div:inst|count[0]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.094      ;
+; -1.032 ; clock_div:inst|count[7]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.070      ;
+; -1.031 ; clock_div:inst|count[5]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.069      ;
+; -0.990 ; clock_div:inst|count[3]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.028      ;
+; -0.979 ; clock_div:inst|count[1]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.017      ;
+; -0.976 ; clock_div:inst|count[0]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 2.014      ;
+; -0.939 ; clock_div:inst|count[8]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.977      ;
+; -0.929 ; clock_div:inst|count[5]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 1.968      ;
+; -0.918 ; clock_div:inst|count[6]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.956      ;
+; -0.913 ; clock_div:inst|count[4]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.951      ;
+; -0.900 ; clock_div:inst|count[2]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.938      ;
+; -0.899 ; clock_div:inst|count[1]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.937      ;
+; -0.871 ; clock_div:inst|count[5]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.909      ;
+; -0.860 ; clock_div:inst|count[9]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 1.899      ;
+; -0.859 ; clock_div:inst|count[5]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.897      ;
+; -0.820 ; clock_div:inst|count[2]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.858      ;
+; -0.816 ; clock_div:inst|count[0]  ; clock_div:inst|count[3]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.854      ;
+; -0.816 ; clock_div:inst|count[3]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.854      ;
+; -0.810 ; clock_div:inst|count[7]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 1.849      ;
+; -0.797 ; clock_div:inst|count[10] ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.835      ;
+; -0.776 ; clock_div:inst|count[7]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.814      ;
+; -0.758 ; clock_div:inst|count[6]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.796      ;
+; -0.739 ; clock_div:inst|count[4]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.777      ;
+; -0.739 ; clock_div:inst|count[1]  ; clock_div:inst|count[3]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.777      ;
+; -0.736 ; clock_div:inst|count[3]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.774      ;
+; -0.717 ; clock_div:inst|count[8]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 1.756      ;
+; -0.697 ; clock_div:inst|count[5]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.735      ;
+; -0.660 ; clock_div:inst|count[2]  ; clock_div:inst|count[3]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.698      ;
+; -0.659 ; clock_div:inst|count[4]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.697      ;
+; -0.651 ; clock_div:inst|count[8]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.689      ;
+; -0.575 ; clock_div:inst|count[10] ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 1.614      ;
+; -0.264 ; clock_div:inst|count[9]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.302      ;
+; -0.264 ; clock_div:inst|count[5]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.302      ;
+; -0.263 ; clock_div:inst|count[7]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.301      ;
+; -0.225 ; clock_div:inst|count[6]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.263      ;
++--------+--------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clock_div:inst|clk_div_sig'                                                                                                                          ;
++--------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; Slack  ; From Node                    ; To Node                      ; Launch Clock               ; Latch Clock                ; Relationship ; Clock Skew ; Data Delay ;
++--------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; -1.195 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 2.233      ;
+; -1.170 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 2.208      ;
+; -1.081 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 2.119      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[10]   ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.071 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; -0.001     ; 2.108      ;
+; -1.057 ; uart_tx:inst1|busy           ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 2.095      ;
+; -0.854 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.892      ;
+; -0.836 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.874      ;
+; -0.723 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.761      ;
+; -0.712 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.750      ;
+; -0.701 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.739      ;
+; -0.689 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.727      ;
+; -0.607 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.645      ;
+; -0.598 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.636      ;
+; -0.563 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.601      ;
+; -0.516 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.554      ;
+; -0.501 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.539      ;
+; -0.371 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.409      ;
+; -0.371 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.409      ;
+; -0.360 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.398      ;
+; -0.358 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.396      ;
+; -0.352 ; uart_tx:inst1|busy           ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.390      ;
+; -0.351 ; uart_tx:inst1|busy           ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.389      ;
+; -0.322 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.360      ;
+; -0.263 ; uart_tx:inst1|data_reg[2]    ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.301      ;
+; -0.257 ; uart_tx:inst1|data_reg[5]    ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.295      ;
+; -0.220 ; uart_tx:inst1|data_reg[9]    ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.258      ;
+; -0.216 ; uart_tx:inst1|data_reg[6]    ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.254      ;
+; -0.215 ; uart_tx:inst1|data_reg[4]    ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.253      ;
+; -0.213 ; uart_tx:inst1|data_reg[8]    ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.251      ;
+; -0.103 ; uart_tx:inst1|data_reg[1]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.001      ; 1.142      ;
+; -0.021 ; uart_tx:inst1|data_reg[3]    ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.059      ;
+; -0.019 ; uart_tx:inst1|data_reg[10]   ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 1.057      ;
+; 0.103  ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.935      ;
+; 0.131  ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.907      ;
+; 0.134  ; uart_tx:inst1|data_reg[7]    ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.904      ;
+; 0.307  ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.731      ;
+; 0.307  ; uart_tx:inst1|cts            ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.731      ;
+; 0.307  ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.731      ;
+; 0.307  ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.731      ;
+; 0.307  ; uart_tx:inst1|txd            ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.731      ;
+; 0.307  ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.731      ;
++--------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'CLK_IN'                                                                                                                            ;
++--------+----------------------------+----------------------------+----------------------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                  ; To Node                    ; Launch Clock               ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------------------+----------------------------+----------------------------+-------------+--------------+------------+------------+
+; -2.701 ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; CLK_IN      ; 0.000        ; 2.869      ; 0.731      ;
+; -2.201 ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; CLK_IN      ; -0.500       ; 2.869      ; 0.731      ;
+; 0.976  ; clock_div:inst|count[0]    ; clock_div:inst|count[0]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.262      ;
+; 0.976  ; clock_div:inst|count[3]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.262      ;
+; 0.977  ; clock_div:inst|count[6]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.263      ;
+; 1.015  ; clock_div:inst|count[7]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.301      ;
+; 1.016  ; clock_div:inst|count[5]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.302      ;
+; 1.016  ; clock_div:inst|count[9]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.302      ;
+; 1.327  ; clock_div:inst|count[10]   ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 1.614      ;
+; 1.403  ; clock_div:inst|count[8]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.689      ;
+; 1.411  ; clock_div:inst|count[4]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.697      ;
+; 1.412  ; clock_div:inst|count[2]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.698      ;
+; 1.447  ; clock_div:inst|count[8]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.733      ;
+; 1.449  ; clock_div:inst|count[5]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.735      ;
+; 1.452  ; clock_div:inst|count[4]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.738      ;
+; 1.469  ; clock_div:inst|count[8]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 1.756      ;
+; 1.488  ; clock_div:inst|count[3]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.774      ;
+; 1.489  ; clock_div:inst|count[10]   ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.775      ;
+; 1.491  ; clock_div:inst|count[1]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.777      ;
+; 1.491  ; clock_div:inst|count[4]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.777      ;
+; 1.510  ; clock_div:inst|count[6]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.796      ;
+; 1.528  ; clock_div:inst|count[7]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.814      ;
+; 1.549  ; clock_div:inst|count[10]   ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.835      ;
+; 1.562  ; clock_div:inst|count[7]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 1.849      ;
+; 1.568  ; clock_div:inst|count[0]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.854      ;
+; 1.568  ; clock_div:inst|count[3]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.854      ;
+; 1.572  ; clock_div:inst|count[2]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.858      ;
+; 1.604  ; clock_div:inst|count[1]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.890      ;
+; 1.611  ; clock_div:inst|count[5]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.897      ;
+; 1.612  ; clock_div:inst|count[9]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 1.899      ;
+; 1.623  ; clock_div:inst|count[5]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.909      ;
+; 1.651  ; clock_div:inst|count[1]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.937      ;
+; 1.652  ; clock_div:inst|count[2]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.938      ;
+; 1.665  ; clock_div:inst|count[4]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.951      ;
+; 1.670  ; clock_div:inst|count[6]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.956      ;
+; 1.681  ; clock_div:inst|count[5]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 1.968      ;
+; 1.690  ; clock_div:inst|count[2]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.976      ;
+; 1.691  ; clock_div:inst|count[8]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.977      ;
+; 1.692  ; clock_div:inst|count[2]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.978      ;
+; 1.692  ; clock_div:inst|count[2]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.978      ;
+; 1.693  ; clock_div:inst|count[2]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.979      ;
+; 1.728  ; clock_div:inst|count[0]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.014      ;
+; 1.731  ; clock_div:inst|count[1]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.017      ;
+; 1.742  ; clock_div:inst|count[3]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.028      ;
+; 1.781  ; clock_div:inst|count[1]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.067      ;
+; 1.783  ; clock_div:inst|count[5]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.069      ;
+; 1.783  ; clock_div:inst|count[1]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.069      ;
+; 1.783  ; clock_div:inst|count[1]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.069      ;
+; 1.784  ; clock_div:inst|count[7]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.070      ;
+; 1.784  ; clock_div:inst|count[1]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.070      ;
+; 1.808  ; clock_div:inst|count[0]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.094      ;
+; 1.825  ; clock_div:inst|count[4]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.111      ;
+; 1.826  ; clock_div:inst|count[2]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.112      ;
+; 1.834  ; clock_div:inst|count[9]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.120      ;
+; 1.861  ; clock_div:inst|count[10]   ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.147      ;
+; 1.862  ; clock_div:inst|count[10]   ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.148      ;
+; 1.881  ; clock_div:inst|count[3]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.167      ;
+; 1.888  ; clock_div:inst|count[2]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.174      ;
+; 1.897  ; clock_div:inst|count[2]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 2.184      ;
+; 1.897  ; clock_div:inst|count[10]   ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.183      ;
+; 1.902  ; clock_div:inst|count[3]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.188      ;
+; 1.905  ; clock_div:inst|count[1]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.191      ;
+; 1.919  ; clock_div:inst|count[9]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.205      ;
+; 1.919  ; clock_div:inst|count[6]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.205      ;
+; 1.924  ; clock_div:inst|count[7]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.210      ;
+; 1.947  ; clock_div:inst|count[4]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.233      ;
+; 1.953  ; clock_div:inst|count[8]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.239      ;
+; 1.959  ; clock_div:inst|count[5]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.245      ;
+; 1.966  ; clock_div:inst|count[5]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.252      ;
+; 1.966  ; clock_div:inst|count[5]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.252      ;
+; 1.982  ; clock_div:inst|count[0]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.268      ;
+; 1.986  ; clock_div:inst|count[2]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.272      ;
+; 1.988  ; clock_div:inst|count[1]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 2.275      ;
+; 1.989  ; clock_div:inst|count[6]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 2.276      ;
+; 1.997  ; clock_div:inst|count[3]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.283      ;
+; 1.998  ; clock_div:inst|count[5]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.284      ;
+; 2.003  ; clock_div:inst|count[8]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.289      ;
+; 2.017  ; clock_div:inst|count[4]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 2.304      ;
+; 2.033  ; clock_div:inst|count[0]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.319      ;
+; 2.039  ; clock_div:inst|count[0]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.325      ;
+; 2.039  ; clock_div:inst|count[8]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.325      ;
+; 2.041  ; clock_div:inst|count[0]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.327      ;
+; 2.041  ; clock_div:inst|count[0]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.327      ;
+; 2.042  ; clock_div:inst|count[0]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.328      ;
+; 2.065  ; clock_div:inst|count[1]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.351      ;
+; 2.066  ; clock_div:inst|count[6]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.352      ;
+; 2.067  ; clock_div:inst|count[3]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 2.354      ;
+; 2.078  ; clock_div:inst|count[7]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.364      ;
+; 2.096  ; clock_div:inst|count[7]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.382      ;
+; 2.132  ; clock_div:inst|count[7]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.418      ;
+; 2.142  ; clock_div:inst|count[0]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.428      ;
+; 2.146  ; clock_div:inst|count[9]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.432      ;
+; 2.147  ; clock_div:inst|count[9]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.433      ;
+; 2.182  ; clock_div:inst|count[9]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.468      ;
+; 2.220  ; clock_div:inst|count[6]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.506      ;
+; 2.221  ; clock_div:inst|count[4]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.507      ;
+; 2.246  ; clock_div:inst|count[0]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 2.533      ;
+; 2.274  ; clock_div:inst|count[6]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.560      ;
+; 2.298  ; clock_div:inst|count[3]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.584      ;
+; 2.302  ; clock_div:inst|count[4]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 2.588      ;
++--------+----------------------------+----------------------------+----------------------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clock_div:inst|clk_div_sig'                                                                                                                          ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; Slack ; From Node                    ; To Node                      ; Launch Clock               ; Latch Clock                ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; 0.445 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:inst1|txd            ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.731      ;
+; 0.445 ; uart_tx:inst1|cts            ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.731      ;
+; 0.618 ; uart_tx:inst1|data_reg[7]    ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.904      ;
+; 0.621 ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.907      ;
+; 0.649 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.935      ;
+; 0.771 ; uart_tx:inst1|data_reg[10]   ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.057      ;
+; 0.773 ; uart_tx:inst1|data_reg[3]    ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.059      ;
+; 0.855 ; uart_tx:inst1|data_reg[1]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.001      ; 1.142      ;
+; 0.897 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.182      ;
+; 0.965 ; uart_tx:inst1|data_reg[8]    ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.251      ;
+; 0.967 ; uart_tx:inst1|data_reg[4]    ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.253      ;
+; 0.968 ; uart_tx:inst1|data_reg[6]    ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.254      ;
+; 0.972 ; uart_tx:inst1|data_reg[9]    ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.258      ;
+; 1.009 ; uart_tx:inst1|data_reg[5]    ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.295      ;
+; 1.015 ; uart_tx:inst1|data_reg[2]    ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.301      ;
+; 1.074 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.360      ;
+; 1.082 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.368      ;
+; 1.101 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.387      ;
+; 1.103 ; uart_tx:inst1|busy           ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.389      ;
+; 1.104 ; uart_tx:inst1|busy           ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.390      ;
+; 1.110 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.396      ;
+; 1.112 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.398      ;
+; 1.123 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.409      ;
+; 1.123 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.409      ;
+; 1.160 ; uart_tx:inst1|busy           ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.446      ;
+; 1.253 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.539      ;
+; 1.268 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.554      ;
+; 1.315 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.601      ;
+; 1.332 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.617      ;
+; 1.334 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.619      ;
+; 1.335 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.620      ;
+; 1.335 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.620      ;
+; 1.335 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.620      ;
+; 1.335 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.620      ;
+; 1.359 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.645      ;
+; 1.441 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.727      ;
+; 1.453 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.739      ;
+; 1.464 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.750      ;
+; 1.475 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.761      ;
+; 1.503 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.789      ;
+; 1.571 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.856      ;
+; 1.572 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 1.857      ;
+; 1.606 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 1.892      ;
+; 1.823 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[10]   ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; -0.001     ; 2.108      ;
+; 1.922 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 2.208      ;
+; 1.947 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 2.233      ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'CLK_IN'                                                                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; -1.631 ; 1.000        ; 2.631          ; Port Rate        ; CLK_IN ; Rise       ; CLK_IN                     ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|clk_div_sig ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|clk_div_sig ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[0]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[0]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[10]   ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[10]   ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[1]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[1]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[2]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[2]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[3]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[3]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[4]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[4]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[5]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[5]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[6]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[6]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[7]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[7]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[8]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[8]    ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[9]    ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[9]    ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; CLK_IN|combout             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; CLK_IN|combout             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; CLK_IN~clkctrl|inclk[0]    ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; CLK_IN~clkctrl|inclk[0]    ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; CLK_IN~clkctrl|outclk      ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; CLK_IN~clkctrl|outclk      ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|clk_div_sig|clk       ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|clk_div_sig|clk       ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[10]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[10]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[4]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[4]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[5]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[5]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[6]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[6]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[7]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[7]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[8]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[8]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[9]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[9]|clk          ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clock_div:inst|clk_div_sig'                                                                            ;
++--------+--------------+----------------+------------------+----------------------------+------------+-----------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock                      ; Clock Edge ; Target                            ;
++--------+--------------+----------------+------------------+----------------------------+------------+-----------------------------------+
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[0]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[0]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[1]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[1]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[2]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[2]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[3]      ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[3]      ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|busy                ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|busy                ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|cts                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|cts                 ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[0]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[0]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[10]        ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[10]        ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[1]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[1]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[2]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[2]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[3]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[3]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[4]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[4]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[5]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[5]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[6]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[6]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[7]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[7]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[8]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[8]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[9]         ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[9]         ;
+; -0.611 ; 0.500        ; 1.111          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|txd                 ;
+; -0.611 ; 0.500        ; 1.111          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|txd                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|busy|clk                    ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|busy|clk                    ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|cts|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|cts|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[0]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[0]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[10]|clk            ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[10]|clk            ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[1]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[1]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[2]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[2]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[3]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[3]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[4]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[4]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[5]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[5]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[6]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[6]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[7]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[7]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[8]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[8]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[9]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[9]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|txd|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|txd|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig|regout           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig|regout           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|outclk   ;
++--------+--------------+----------------+------------------+----------------------------+------------+-----------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Setup Times                                                                                      ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; RST       ; clock_div:inst|clk_div_sig ; 5.055 ; 5.055 ; Rise       ; clock_div:inst|clk_div_sig ;
+; SEND      ; clock_div:inst|clk_div_sig ; 5.328 ; 5.328 ; Rise       ; clock_div:inst|clk_div_sig ;
+; data[*]   ; clock_div:inst|clk_div_sig ; 1.545 ; 1.545 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[0]  ; clock_div:inst|clk_div_sig ; 1.331 ; 1.331 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[1]  ; clock_div:inst|clk_div_sig ; 0.932 ; 0.932 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[2]  ; clock_div:inst|clk_div_sig ; 1.285 ; 1.285 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[3]  ; clock_div:inst|clk_div_sig ; 1.271 ; 1.271 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[4]  ; clock_div:inst|clk_div_sig ; 1.545 ; 1.545 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[5]  ; clock_div:inst|clk_div_sig ; 0.941 ; 0.941 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[6]  ; clock_div:inst|clk_div_sig ; 1.276 ; 1.276 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[7]  ; clock_div:inst|clk_div_sig ; 1.065 ; 1.065 ; Rise       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Hold Times                                                                                         ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise   ; Fall   ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; RST       ; clock_div:inst|clk_div_sig ; -4.211 ; -4.211 ; Rise       ; clock_div:inst|clk_div_sig ;
+; SEND      ; clock_div:inst|clk_div_sig ; -3.928 ; -3.928 ; Rise       ; clock_div:inst|clk_div_sig ;
+; data[*]   ; clock_div:inst|clk_div_sig ; 0.015  ; 0.015  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[0]  ; clock_div:inst|clk_div_sig ; -0.962 ; -0.962 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[1]  ; clock_div:inst|clk_div_sig ; -0.417 ; -0.417 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[2]  ; clock_div:inst|clk_div_sig ; -0.571 ; -0.571 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[3]  ; clock_div:inst|clk_div_sig ; -0.557 ; -0.557 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[4]  ; clock_div:inst|clk_div_sig ; -0.463 ; -0.463 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[5]  ; clock_div:inst|clk_div_sig ; -0.206 ; -0.206 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[6]  ; clock_div:inst|clk_div_sig ; 0.001  ; 0.001  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[7]  ; clock_div:inst|clk_div_sig ; 0.015  ; 0.015  ; Rise       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; CLK_OUT   ; clock_div:inst|clk_div_sig ; 3.727 ;       ; Rise       ; clock_div:inst|clk_div_sig ;
+; CTS       ; clock_div:inst|clk_div_sig ; 6.920 ; 6.920 ; Rise       ; clock_div:inst|clk_div_sig ;
+; TXD       ; clock_div:inst|clk_div_sig ; 7.957 ; 7.957 ; Rise       ; clock_div:inst|clk_div_sig ;
+; CLK_OUT   ; clock_div:inst|clk_div_sig ;       ; 3.727 ; Fall       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                                    ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; CLK_OUT   ; clock_div:inst|clk_div_sig ; 3.727 ;       ; Rise       ; clock_div:inst|clk_div_sig ;
+; CTS       ; clock_div:inst|clk_div_sig ; 6.920 ; 6.920 ; Rise       ; clock_div:inst|clk_div_sig ;
+; TXD       ; clock_div:inst|clk_div_sig ; 7.957 ; 7.957 ; Rise       ; clock_div:inst|clk_div_sig ;
+; CLK_OUT   ; clock_div:inst|clk_div_sig ;       ; 3.727 ; Fall       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++-----------------------------------------------------+
+; Fast Model Setup Summary                            ;
++----------------------------+--------+---------------+
+; Clock                      ; Slack  ; End Point TNS ;
++----------------------------+--------+---------------+
+; CLK_IN                     ; -0.156 ; -0.248        ;
+; clock_div:inst|clk_div_sig ; 0.105  ; 0.000         ;
++----------------------------+--------+---------------+
+
+
++-----------------------------------------------------+
+; Fast Model Hold Summary                             ;
++----------------------------+--------+---------------+
+; Clock                      ; Slack  ; End Point TNS ;
++----------------------------+--------+---------------+
+; CLK_IN                     ; -1.729 ; -1.729        ;
+; clock_div:inst|clk_div_sig ; 0.215  ; 0.000         ;
++----------------------------+--------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++-----------------------------------------------------+
+; Fast Model Minimum Pulse Width Summary              ;
++----------------------------+--------+---------------+
+; Clock                      ; Slack  ; End Point TNS ;
++----------------------------+--------+---------------+
+; CLK_IN                     ; -1.380 ; -13.380       ;
+; clock_div:inst|clk_div_sig ; -0.500 ; -18.000       ;
++----------------------------+--------+---------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'CLK_IN'                                                                                                           ;
++--------+--------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                ; To Node                    ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+--------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+; -0.156 ; clock_div:inst|count[0]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.188      ;
+; -0.124 ; clock_div:inst|count[1]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.156      ;
+; -0.092 ; clock_div:inst|count[0]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.124      ;
+; -0.089 ; clock_div:inst|count[2]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.121      ;
+; -0.060 ; clock_div:inst|count[1]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.092      ;
+; -0.052 ; clock_div:inst|count[3]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.084      ;
+; -0.025 ; clock_div:inst|count[2]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.057      ;
+; -0.019 ; clock_div:inst|count[4]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.051      ;
+; 0.006  ; clock_div:inst|count[5]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.026      ;
+; 0.012  ; clock_div:inst|count[6]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.020      ;
+; 0.012  ; clock_div:inst|count[6]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.020      ;
+; 0.012  ; clock_div:inst|count[3]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.020      ;
+; 0.013  ; clock_div:inst|count[6]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.019      ;
+; 0.017  ; clock_div:inst|count[6]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.015      ;
+; 0.020  ; clock_div:inst|count[3]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.012      ;
+; 0.021  ; clock_div:inst|count[3]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.011      ;
+; 0.031  ; clock_div:inst|count[4]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.001      ;
+; 0.032  ; clock_div:inst|count[4]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 1.000      ;
+; 0.036  ; clock_div:inst|count[4]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.996      ;
+; 0.040  ; clock_div:inst|count[0]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.992      ;
+; 0.043  ; clock_div:inst|count[0]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.989      ;
+; 0.044  ; clock_div:inst|count[0]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.988      ;
+; 0.049  ; clock_div:inst|count[9]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.983      ;
+; 0.051  ; clock_div:inst|count[9]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.981      ;
+; 0.051  ; clock_div:inst|count[9]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.981      ;
+; 0.052  ; clock_div:inst|count[9]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.980      ;
+; 0.053  ; clock_div:inst|count[0]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.980      ;
+; 0.062  ; clock_div:inst|count[7]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.970      ;
+; 0.064  ; clock_div:inst|count[7]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.968      ;
+; 0.064  ; clock_div:inst|count[7]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.968      ;
+; 0.065  ; clock_div:inst|count[7]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.967      ;
+; 0.070  ; clock_div:inst|count[5]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.962      ;
+; 0.075  ; clock_div:inst|count[1]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.957      ;
+; 0.076  ; clock_div:inst|count[1]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.956      ;
+; 0.103  ; clock_div:inst|count[8]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.929      ;
+; 0.105  ; clock_div:inst|count[8]  ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105  ; clock_div:inst|count[8]  ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.927      ;
+; 0.106  ; clock_div:inst|count[8]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.926      ;
+; 0.108  ; clock_div:inst|count[0]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.924      ;
+; 0.110  ; clock_div:inst|count[2]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.922      ;
+; 0.113  ; clock_div:inst|count[0]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.919      ;
+; 0.134  ; clock_div:inst|count[6]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.899      ;
+; 0.136  ; clock_div:inst|count[1]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.896      ;
+; 0.141  ; clock_div:inst|count[6]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.891      ;
+; 0.142  ; clock_div:inst|count[1]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.890      ;
+; 0.142  ; clock_div:inst|count[3]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.891      ;
+; 0.145  ; clock_div:inst|count[1]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.887      ;
+; 0.147  ; clock_div:inst|count[3]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.885      ;
+; 0.149  ; clock_div:inst|count[1]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.884      ;
+; 0.149  ; clock_div:inst|count[3]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.883      ;
+; 0.152  ; clock_div:inst|count[5]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.880      ;
+; 0.153  ; clock_div:inst|count[5]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.879      ;
+; 0.153  ; clock_div:inst|count[4]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.880      ;
+; 0.160  ; clock_div:inst|count[4]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.872      ;
+; 0.171  ; clock_div:inst|count[9]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.861      ;
+; 0.175  ; clock_div:inst|count[2]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.857      ;
+; 0.175  ; clock_div:inst|count[10] ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.857      ;
+; 0.177  ; clock_div:inst|count[10] ; clock_div:inst|count[10]   ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.855      ;
+; 0.177  ; clock_div:inst|count[10] ; clock_div:inst|count[8]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.855      ;
+; 0.177  ; clock_div:inst|count[2]  ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.855      ;
+; 0.178  ; clock_div:inst|count[10] ; clock_div:inst|count[4]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.854      ;
+; 0.180  ; clock_div:inst|count[4]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.852      ;
+; 0.180  ; clock_div:inst|count[2]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.852      ;
+; 0.184  ; clock_div:inst|count[7]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.848      ;
+; 0.188  ; clock_div:inst|count[2]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.845      ;
+; 0.205  ; clock_div:inst|count[5]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.827      ;
+; 0.207  ; clock_div:inst|count[0]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.825      ;
+; 0.214  ; clock_div:inst|count[2]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.818      ;
+; 0.217  ; clock_div:inst|count[3]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.815      ;
+; 0.225  ; clock_div:inst|count[8]  ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.807      ;
+; 0.239  ; clock_div:inst|count[1]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.793      ;
+; 0.242  ; clock_div:inst|count[0]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.790      ;
+; 0.250  ; clock_div:inst|count[4]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.782      ;
+; 0.256  ; clock_div:inst|count[6]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.776      ;
+; 0.269  ; clock_div:inst|count[9]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.764      ;
+; 0.274  ; clock_div:inst|count[5]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.759      ;
+; 0.274  ; clock_div:inst|count[2]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.758      ;
+; 0.274  ; clock_div:inst|count[1]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.758      ;
+; 0.275  ; clock_div:inst|count[5]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.757      ;
+; 0.281  ; clock_div:inst|count[5]  ; clock_div:inst|count[2]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.751      ;
+; 0.282  ; clock_div:inst|count[7]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.751      ;
+; 0.297  ; clock_div:inst|count[10] ; clock_div:inst|count[1]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.735      ;
+; 0.309  ; clock_div:inst|count[2]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.723      ;
+; 0.311  ; clock_div:inst|count[3]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.721      ;
+; 0.312  ; clock_div:inst|count[0]  ; clock_div:inst|count[3]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.720      ;
+; 0.323  ; clock_div:inst|count[8]  ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.710      ;
+; 0.326  ; clock_div:inst|count[6]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.706      ;
+; 0.334  ; clock_div:inst|count[7]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.698      ;
+; 0.344  ; clock_div:inst|count[4]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.688      ;
+; 0.344  ; clock_div:inst|count[1]  ; clock_div:inst|count[3]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.688      ;
+; 0.346  ; clock_div:inst|count[3]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.686      ;
+; 0.369  ; clock_div:inst|count[5]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.663      ;
+; 0.379  ; clock_div:inst|count[4]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.653      ;
+; 0.379  ; clock_div:inst|count[2]  ; clock_div:inst|count[3]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.653      ;
+; 0.383  ; clock_div:inst|count[8]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.649      ;
+; 0.395  ; clock_div:inst|count[10] ; clock_div:inst|clk_div_sig ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.001      ; 0.638      ;
+; 0.509  ; clock_div:inst|count[9]  ; clock_div:inst|count[9]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.523      ;
+; 0.509  ; clock_div:inst|count[7]  ; clock_div:inst|count[7]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.523      ;
+; 0.509  ; clock_div:inst|count[5]  ; clock_div:inst|count[5]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.523      ;
+; 0.519  ; clock_div:inst|count[6]  ; clock_div:inst|count[6]    ; CLK_IN       ; CLK_IN      ; 1.000        ; 0.000      ; 0.513      ;
++--------+--------------------------+----------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clock_div:inst|clk_div_sig'                                                                                                                         ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; Slack ; From Node                    ; To Node                      ; Launch Clock               ; Latch Clock                ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[10]   ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.105 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.927      ;
+; 0.170 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.862      ;
+; 0.181 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.851      ;
+; 0.193 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.839      ;
+; 0.208 ; uart_tx:inst1|busy           ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.824      ;
+; 0.264 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.768      ;
+; 0.293 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.739      ;
+; 0.312 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.720      ;
+; 0.330 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.702      ;
+; 0.340 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.692      ;
+; 0.343 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.689      ;
+; 0.347 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.685      ;
+; 0.363 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.669      ;
+; 0.381 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.651      ;
+; 0.383 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.649      ;
+; 0.389 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.643      ;
+; 0.434 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.598      ;
+; 0.454 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.578      ;
+; 0.455 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.577      ;
+; 0.456 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.576      ;
+; 0.460 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.572      ;
+; 0.462 ; uart_tx:inst1|busy           ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.570      ;
+; 0.463 ; uart_tx:inst1|busy           ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.569      ;
+; 0.506 ; uart_tx:inst1|data_reg[2]    ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.526      ;
+; 0.511 ; uart_tx:inst1|data_reg[5]    ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.521      ;
+; 0.518 ; uart_tx:inst1|data_reg[9]    ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.514      ;
+; 0.518 ; uart_tx:inst1|data_reg[4]    ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.514      ;
+; 0.519 ; uart_tx:inst1|data_reg[6]    ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.513      ;
+; 0.523 ; uart_tx:inst1|data_reg[8]    ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.509      ;
+; 0.548 ; uart_tx:inst1|data_reg[10]   ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.484      ;
+; 0.554 ; uart_tx:inst1|data_reg[1]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.478      ;
+; 0.583 ; uart_tx:inst1|data_reg[3]    ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.449      ;
+; 0.623 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.409      ;
+; 0.639 ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.393      ;
+; 0.640 ; uart_tx:inst1|data_reg[7]    ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.392      ;
+; 0.665 ; uart_tx:inst1|cts            ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.367      ;
+; 0.665 ; uart_tx:inst1|txd            ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 1.000        ; 0.000      ; 0.367      ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'CLK_IN'                                                                                                                            ;
++--------+----------------------------+----------------------------+----------------------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                  ; To Node                    ; Launch Clock               ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------------------+----------------------------+----------------------------+-------------+--------------+------------+------------+
+; -1.729 ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; CLK_IN      ; 0.000        ; 1.803      ; 0.367      ;
+; -1.229 ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; CLK_IN      ; -0.500       ; 1.803      ; 0.367      ;
+; 0.360  ; clock_div:inst|count[0]    ; clock_div:inst|count[0]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.512      ;
+; 0.361  ; clock_div:inst|count[3]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361  ; clock_div:inst|count[6]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.513      ;
+; 0.371  ; clock_div:inst|count[5]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371  ; clock_div:inst|count[7]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371  ; clock_div:inst|count[9]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.523      ;
+; 0.485  ; clock_div:inst|count[10]   ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.638      ;
+; 0.497  ; clock_div:inst|count[8]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.649      ;
+; 0.501  ; clock_div:inst|count[2]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.653      ;
+; 0.501  ; clock_div:inst|count[4]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.653      ;
+; 0.511  ; clock_div:inst|count[5]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.663      ;
+; 0.529  ; clock_div:inst|count[8]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.681      ;
+; 0.530  ; clock_div:inst|count[4]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.682      ;
+; 0.534  ; clock_div:inst|count[3]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.686      ;
+; 0.536  ; clock_div:inst|count[10]   ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.688      ;
+; 0.536  ; clock_div:inst|count[1]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.688      ;
+; 0.536  ; clock_div:inst|count[4]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.688      ;
+; 0.546  ; clock_div:inst|count[7]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.698      ;
+; 0.554  ; clock_div:inst|count[6]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.706      ;
+; 0.557  ; clock_div:inst|count[8]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.710      ;
+; 0.568  ; clock_div:inst|count[0]    ; clock_div:inst|count[3]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.720      ;
+; 0.569  ; clock_div:inst|count[3]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.721      ;
+; 0.571  ; clock_div:inst|count[2]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.723      ;
+; 0.583  ; clock_div:inst|count[10]   ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.735      ;
+; 0.598  ; clock_div:inst|count[7]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.751      ;
+; 0.599  ; clock_div:inst|count[5]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.751      ;
+; 0.605  ; clock_div:inst|count[5]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.757      ;
+; 0.606  ; clock_div:inst|count[5]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.759      ;
+; 0.606  ; clock_div:inst|count[2]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.758      ;
+; 0.606  ; clock_div:inst|count[1]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.758      ;
+; 0.606  ; clock_div:inst|count[1]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.758      ;
+; 0.611  ; clock_div:inst|count[9]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.764      ;
+; 0.624  ; clock_div:inst|count[6]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.776      ;
+; 0.630  ; clock_div:inst|count[4]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.782      ;
+; 0.635  ; clock_div:inst|count[2]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.787      ;
+; 0.637  ; clock_div:inst|count[2]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.789      ;
+; 0.637  ; clock_div:inst|count[2]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.789      ;
+; 0.638  ; clock_div:inst|count[2]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.790      ;
+; 0.638  ; clock_div:inst|count[0]    ; clock_div:inst|count[5]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.790      ;
+; 0.641  ; clock_div:inst|count[1]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.793      ;
+; 0.655  ; clock_div:inst|count[8]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.807      ;
+; 0.663  ; clock_div:inst|count[3]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.815      ;
+; 0.666  ; clock_div:inst|count[3]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.818      ;
+; 0.673  ; clock_div:inst|count[0]    ; clock_div:inst|count[6]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.825      ;
+; 0.674  ; clock_div:inst|count[1]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.826      ;
+; 0.675  ; clock_div:inst|count[9]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.827      ;
+; 0.675  ; clock_div:inst|count[5]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.827      ;
+; 0.676  ; clock_div:inst|count[1]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.828      ;
+; 0.676  ; clock_div:inst|count[1]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.828      ;
+; 0.677  ; clock_div:inst|count[1]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.829      ;
+; 0.681  ; clock_div:inst|count[7]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.833      ;
+; 0.692  ; clock_div:inst|count[2]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.845      ;
+; 0.696  ; clock_div:inst|count[7]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.848      ;
+; 0.696  ; clock_div:inst|count[8]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.848      ;
+; 0.700  ; clock_div:inst|count[2]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.852      ;
+; 0.700  ; clock_div:inst|count[4]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.852      ;
+; 0.702  ; clock_div:inst|count[10]   ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.854      ;
+; 0.703  ; clock_div:inst|count[10]   ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.855      ;
+; 0.705  ; clock_div:inst|count[2]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.857      ;
+; 0.705  ; clock_div:inst|count[10]   ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.857      ;
+; 0.709  ; clock_div:inst|count[9]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.861      ;
+; 0.720  ; clock_div:inst|count[4]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.872      ;
+; 0.723  ; clock_div:inst|count[5]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.875      ;
+; 0.727  ; clock_div:inst|count[5]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.879      ;
+; 0.727  ; clock_div:inst|count[4]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.880      ;
+; 0.728  ; clock_div:inst|count[5]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.880      ;
+; 0.728  ; clock_div:inst|count[5]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.880      ;
+; 0.731  ; clock_div:inst|count[3]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.883      ;
+; 0.731  ; clock_div:inst|count[1]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.884      ;
+; 0.733  ; clock_div:inst|count[3]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.885      ;
+; 0.735  ; clock_div:inst|count[1]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.887      ;
+; 0.738  ; clock_div:inst|count[3]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.891      ;
+; 0.739  ; clock_div:inst|count[6]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.891      ;
+; 0.741  ; clock_div:inst|count[0]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.893      ;
+; 0.745  ; clock_div:inst|count[7]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.897      ;
+; 0.746  ; clock_div:inst|count[6]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.899      ;
+; 0.759  ; clock_div:inst|count[6]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.911      ;
+; 0.767  ; clock_div:inst|count[0]    ; clock_div:inst|count[7]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.919      ;
+; 0.770  ; clock_div:inst|count[0]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.922      ;
+; 0.770  ; clock_div:inst|count[2]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.922      ;
+; 0.770  ; clock_div:inst|count[0]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.922      ;
+; 0.772  ; clock_div:inst|count[0]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.924      ;
+; 0.773  ; clock_div:inst|count[0]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.925      ;
+; 0.774  ; clock_div:inst|count[8]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.926      ;
+; 0.777  ; clock_div:inst|count[8]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.929      ;
+; 0.805  ; clock_div:inst|count[1]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.957      ;
+; 0.815  ; clock_div:inst|count[7]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.967      ;
+; 0.818  ; clock_div:inst|count[7]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.970      ;
+; 0.823  ; clock_div:inst|count[6]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.975      ;
+; 0.827  ; clock_div:inst|count[0]    ; clock_div:inst|clk_div_sig ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.001      ; 0.980      ;
+; 0.828  ; clock_div:inst|count[9]    ; clock_div:inst|count[4]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.980      ;
+; 0.829  ; clock_div:inst|count[9]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.981      ;
+; 0.831  ; clock_div:inst|count[9]    ; clock_div:inst|count[2]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.983      ;
+; 0.835  ; clock_div:inst|count[4]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.987      ;
+; 0.837  ; clock_div:inst|count[0]    ; clock_div:inst|count[9]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 0.989      ;
+; 0.848  ; clock_div:inst|count[4]    ; clock_div:inst|count[1]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.000      ;
+; 0.849  ; clock_div:inst|count[4]    ; clock_div:inst|count[10]   ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.001      ;
+; 0.855  ; clock_div:inst|count[3]    ; clock_div:inst|count[8]    ; CLK_IN                     ; CLK_IN      ; 0.000        ; 0.000      ; 1.007      ;
++--------+----------------------------+----------------------------+----------------------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clock_div:inst|clk_div_sig'                                                                                                                          ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; Slack ; From Node                    ; To Node                      ; Launch Clock               ; Latch Clock                ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+; 0.215 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:inst1|txd            ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.367      ;
+; 0.215 ; uart_tx:inst1|cts            ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.367      ;
+; 0.240 ; uart_tx:inst1|data_reg[7]    ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.392      ;
+; 0.241 ; uart_tx:inst1|data_reg[0]    ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.393      ;
+; 0.257 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.409      ;
+; 0.297 ; uart_tx:inst1|data_reg[3]    ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.449      ;
+; 0.326 ; uart_tx:inst1|data_reg[1]    ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.478      ;
+; 0.332 ; uart_tx:inst1|data_reg[10]   ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.484      ;
+; 0.341 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[2]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.493      ;
+; 0.357 ; uart_tx:inst1|data_reg[8]    ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.509      ;
+; 0.361 ; uart_tx:inst1|data_reg[6]    ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.513      ;
+; 0.362 ; uart_tx:inst1|data_reg[9]    ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.514      ;
+; 0.362 ; uart_tx:inst1|data_reg[4]    ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.514      ;
+; 0.369 ; uart_tx:inst1|data_reg[5]    ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.521      ;
+; 0.374 ; uart_tx:inst1|data_reg[2]    ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.526      ;
+; 0.417 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.569      ;
+; 0.417 ; uart_tx:inst1|busy           ; uart_tx:inst1|txd            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.569      ;
+; 0.418 ; uart_tx:inst1|busy           ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.570      ;
+; 0.420 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[0]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.572      ;
+; 0.424 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.576      ;
+; 0.425 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[1] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.577      ;
+; 0.426 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[0] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.578      ;
+; 0.427 ; uart_tx:inst1|busy           ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.579      ;
+; 0.446 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.598      ;
+; 0.491 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.643      ;
+; 0.497 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.649      ;
+; 0.499 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.651      ;
+; 0.506 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[4]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.658      ;
+; 0.508 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[6]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.660      ;
+; 0.508 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[3]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.660      ;
+; 0.508 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[1]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.660      ;
+; 0.509 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[5]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.661      ;
+; 0.528 ; uart_tx:inst1|busy           ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.680      ;
+; 0.533 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.685      ;
+; 0.537 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.689      ;
+; 0.540 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[2] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.692      ;
+; 0.548 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.700      ;
+; 0.550 ; uart_tx:inst1|bit_counter[3] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.702      ;
+; 0.568 ; uart_tx:inst1|bit_counter[2] ; uart_tx:inst1|cts            ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.720      ;
+; 0.576 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[9]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.728      ;
+; 0.584 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[8]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.736      ;
+; 0.586 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[7]    ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.738      ;
+; 0.616 ; uart_tx:inst1|bit_counter[0] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.768      ;
+; 0.699 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|busy           ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.851      ;
+; 0.710 ; uart_tx:inst1|bit_counter[1] ; uart_tx:inst1|bit_counter[3] ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.862      ;
+; 0.775 ; uart_tx:inst1|busy           ; uart_tx:inst1|data_reg[10]   ; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 0.000        ; 0.000      ; 0.927      ;
++-------+------------------------------+------------------------------+----------------------------+----------------------------+--------------+------------+------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'CLK_IN'                                                                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock  ; Clock Edge ; Target                     ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; CLK_IN ; Rise       ; CLK_IN                     ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|clk_div_sig ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|clk_div_sig ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[0]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[0]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[10]   ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[10]   ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[1]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[1]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[2]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[2]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[3]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[3]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[4]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[4]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[5]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[5]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[6]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[6]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[7]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[7]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[8]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[8]    ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; CLK_IN ; Rise       ; clock_div:inst|count[9]    ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; clock_div:inst|count[9]    ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; CLK_IN|combout             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; CLK_IN|combout             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; CLK_IN~clkctrl|inclk[0]    ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; CLK_IN~clkctrl|inclk[0]    ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; CLK_IN~clkctrl|outclk      ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; CLK_IN~clkctrl|outclk      ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|clk_div_sig|clk       ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|clk_div_sig|clk       ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[10]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[10]|clk         ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[4]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[4]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[5]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[5]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[6]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[6]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[7]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[7]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[8]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[8]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK_IN ; Rise       ; inst|count[9]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK_IN ; Rise       ; inst|count[9]|clk          ;
++--------+--------------+----------------+------------------+--------+------------+----------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clock_div:inst|clk_div_sig'                                                                            ;
++--------+--------------+----------------+------------------+----------------------------+------------+-----------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock                      ; Clock Edge ; Target                            ;
++--------+--------------+----------------+------------------+----------------------------+------------+-----------------------------------+
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[0]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[0]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[1]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[1]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[2]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[2]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[3]      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|bit_counter[3]      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|busy                ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|busy                ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|cts                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|cts                 ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[0]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[0]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[10]        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[10]        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[1]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[1]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[2]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[2]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[3]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[3]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[4]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[4]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[5]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[5]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[6]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[6]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[7]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[7]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[8]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[8]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[9]         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|data_reg[9]         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|txd                 ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; uart_tx:inst1|txd                 ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[0]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[1]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[2]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|bit_counter[3]|clk          ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|busy|clk                    ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|busy|clk                    ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|cts|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|cts|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[0]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[0]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[10]|clk            ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[10]|clk            ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[1]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[1]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[2]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[2]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[3]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[3]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[4]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[4]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[5]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[5]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[6]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[6]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[7]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[7]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[8]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[8]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[9]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|data_reg[9]|clk             ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst1|txd|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst1|txd|clk                     ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig|regout           ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig|regout           ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|inclk[0] ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; clock_div:inst|clk_div_sig ; Rise       ; inst|clk_div_sig~clkctrl|outclk   ;
++--------+--------------+----------------+------------------+----------------------------+------------+-----------------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Setup Times                                                                                        ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise   ; Fall   ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; RST       ; clock_div:inst|clk_div_sig ; 2.409  ; 2.409  ; Rise       ; clock_div:inst|clk_div_sig ;
+; SEND      ; clock_div:inst|clk_div_sig ; 2.461  ; 2.461  ; Rise       ; clock_div:inst|clk_div_sig ;
+; data[*]   ; clock_div:inst|clk_div_sig ; 0.163  ; 0.163  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[0]  ; clock_div:inst|clk_div_sig ; 0.152  ; 0.152  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[1]  ; clock_div:inst|clk_div_sig ; -0.074 ; -0.074 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[2]  ; clock_div:inst|clk_div_sig ; 0.071  ; 0.071  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[3]  ; clock_div:inst|clk_div_sig ; 0.112  ; 0.112  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[4]  ; clock_div:inst|clk_div_sig ; 0.163  ; 0.163  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[5]  ; clock_div:inst|clk_div_sig ; -0.083 ; -0.083 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[6]  ; clock_div:inst|clk_div_sig ; 0.029  ; 0.029  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[7]  ; clock_div:inst|clk_div_sig ; -0.050 ; -0.050 ; Rise       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Hold Times                                                                                         ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise   ; Fall   ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; RST       ; clock_div:inst|clk_div_sig ; -2.059 ; -2.059 ; Rise       ; clock_div:inst|clk_div_sig ;
+; SEND      ; clock_div:inst|clk_div_sig ; -1.860 ; -1.860 ; Rise       ; clock_div:inst|clk_div_sig ;
+; data[*]   ; clock_div:inst|clk_div_sig ; 0.474  ; 0.474  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[0]  ; clock_div:inst|clk_div_sig ; 0.011  ; 0.011  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[1]  ; clock_div:inst|clk_div_sig ; 0.285  ; 0.285  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[2]  ; clock_div:inst|clk_div_sig ; 0.211  ; 0.211  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[3]  ; clock_div:inst|clk_div_sig ; 0.167  ; 0.167  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[4]  ; clock_div:inst|clk_div_sig ; 0.263  ; 0.263  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[5]  ; clock_div:inst|clk_div_sig ; 0.387  ; 0.387  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[6]  ; clock_div:inst|clk_div_sig ; 0.465  ; 0.465  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[7]  ; clock_div:inst|clk_div_sig ; 0.474  ; 0.474  ; Rise       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; CLK_OUT   ; clock_div:inst|clk_div_sig ; 1.772 ;       ; Rise       ; clock_div:inst|clk_div_sig ;
+; CTS       ; clock_div:inst|clk_div_sig ; 3.644 ; 3.644 ; Rise       ; clock_div:inst|clk_div_sig ;
+; TXD       ; clock_div:inst|clk_div_sig ; 4.051 ; 4.051 ; Rise       ; clock_div:inst|clk_div_sig ;
+; CLK_OUT   ; clock_div:inst|clk_div_sig ;       ; 1.772 ; Fall       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                                    ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; CLK_OUT   ; clock_div:inst|clk_div_sig ; 1.772 ;       ; Rise       ; clock_div:inst|clk_div_sig ;
+; CTS       ; clock_div:inst|clk_div_sig ; 3.644 ; 3.644 ; Rise       ; clock_div:inst|clk_div_sig ;
+; TXD       ; clock_div:inst|clk_div_sig ; 4.051 ; 4.051 ; Rise       ; clock_div:inst|clk_div_sig ;
+; CLK_OUT   ; clock_div:inst|clk_div_sig ;       ; 1.772 ; Fall       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++-------------------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                                       ;
++-----------------------------+---------+--------+----------+---------+---------------------+
+; Clock                       ; Setup   ; Hold   ; Recovery ; Removal ; Minimum Pulse Width ;
++-----------------------------+---------+--------+----------+---------+---------------------+
+; Worst-case Slack            ; -1.940  ; -2.701 ; N/A      ; N/A     ; -1.631              ;
+;  CLK_IN                     ; -1.940  ; -2.701 ; N/A      ; N/A     ; -1.631              ;
+;  clock_div:inst|clk_div_sig ; -1.195  ; 0.215  ; N/A      ; N/A     ; -0.611              ;
+; Design-wide TNS             ; -31.611 ; -2.701 ; 0.0      ; 0.0     ; -38.291             ;
+;  CLK_IN                     ; -15.744 ; -2.701 ; N/A      ; N/A     ; -16.295             ;
+;  clock_div:inst|clk_div_sig ; -15.867 ; 0.000  ; N/A      ; N/A     ; -21.996             ;
++-----------------------------+---------+--------+----------+---------+---------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Setup Times                                                                                      ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; RST       ; clock_div:inst|clk_div_sig ; 5.055 ; 5.055 ; Rise       ; clock_div:inst|clk_div_sig ;
+; SEND      ; clock_div:inst|clk_div_sig ; 5.328 ; 5.328 ; Rise       ; clock_div:inst|clk_div_sig ;
+; data[*]   ; clock_div:inst|clk_div_sig ; 1.545 ; 1.545 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[0]  ; clock_div:inst|clk_div_sig ; 1.331 ; 1.331 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[1]  ; clock_div:inst|clk_div_sig ; 0.932 ; 0.932 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[2]  ; clock_div:inst|clk_div_sig ; 1.285 ; 1.285 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[3]  ; clock_div:inst|clk_div_sig ; 1.271 ; 1.271 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[4]  ; clock_div:inst|clk_div_sig ; 1.545 ; 1.545 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[5]  ; clock_div:inst|clk_div_sig ; 0.941 ; 0.941 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[6]  ; clock_div:inst|clk_div_sig ; 1.276 ; 1.276 ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[7]  ; clock_div:inst|clk_div_sig ; 1.065 ; 1.065 ; Rise       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++----------------------------------------------------------------------------------------------------+
+; Hold Times                                                                                         ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise   ; Fall   ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+; RST       ; clock_div:inst|clk_div_sig ; -2.059 ; -2.059 ; Rise       ; clock_div:inst|clk_div_sig ;
+; SEND      ; clock_div:inst|clk_div_sig ; -1.860 ; -1.860 ; Rise       ; clock_div:inst|clk_div_sig ;
+; data[*]   ; clock_div:inst|clk_div_sig ; 0.474  ; 0.474  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[0]  ; clock_div:inst|clk_div_sig ; 0.011  ; 0.011  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[1]  ; clock_div:inst|clk_div_sig ; 0.285  ; 0.285  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[2]  ; clock_div:inst|clk_div_sig ; 0.211  ; 0.211  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[3]  ; clock_div:inst|clk_div_sig ; 0.167  ; 0.167  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[4]  ; clock_div:inst|clk_div_sig ; 0.263  ; 0.263  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[5]  ; clock_div:inst|clk_div_sig ; 0.387  ; 0.387  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[6]  ; clock_div:inst|clk_div_sig ; 0.465  ; 0.465  ; Rise       ; clock_div:inst|clk_div_sig ;
+;  data[7]  ; clock_div:inst|clk_div_sig ; 0.474  ; 0.474  ; Rise       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+--------+--------+------------+----------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; CLK_OUT   ; clock_div:inst|clk_div_sig ; 3.727 ;       ; Rise       ; clock_div:inst|clk_div_sig ;
+; CTS       ; clock_div:inst|clk_div_sig ; 6.920 ; 6.920 ; Rise       ; clock_div:inst|clk_div_sig ;
+; TXD       ; clock_div:inst|clk_div_sig ; 7.957 ; 7.957 ; Rise       ; clock_div:inst|clk_div_sig ;
+; CLK_OUT   ; clock_div:inst|clk_div_sig ;       ; 3.727 ; Fall       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                                    ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; Data Port ; Clock Port                 ; Rise  ; Fall  ; Clock Edge ; Clock Reference            ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+; CLK_OUT   ; clock_div:inst|clk_div_sig ; 1.772 ;       ; Rise       ; clock_div:inst|clk_div_sig ;
+; CTS       ; clock_div:inst|clk_div_sig ; 3.644 ; 3.644 ; Rise       ; clock_div:inst|clk_div_sig ;
+; TXD       ; clock_div:inst|clk_div_sig ; 4.051 ; 4.051 ; Rise       ; clock_div:inst|clk_div_sig ;
+; CLK_OUT   ; clock_div:inst|clk_div_sig ;       ; 1.772 ; Fall       ; clock_div:inst|clk_div_sig ;
++-----------+----------------------------+-------+-------+------------+----------------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Setup Transfers                                                                                     ;
++----------------------------+----------------------------+----------+----------+----------+----------+
+; From Clock                 ; To Clock                   ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++----------------------------+----------------------------+----------+----------+----------+----------+
+; CLK_IN                     ; CLK_IN                     ; 132      ; 0        ; 0        ; 0        ;
+; clock_div:inst|clk_div_sig ; CLK_IN                     ; 1        ; 1        ; 0        ; 0        ;
+; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 64       ; 0        ; 0        ; 0        ;
++----------------------------+----------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-----------------------------------------------------------------------------------------------------+
+; Hold Transfers                                                                                      ;
++----------------------------+----------------------------+----------+----------+----------+----------+
+; From Clock                 ; To Clock                   ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++----------------------------+----------------------------+----------+----------+----------+----------+
+; CLK_IN                     ; CLK_IN                     ; 132      ; 0        ; 0        ; 0        ;
+; clock_div:inst|clk_div_sig ; CLK_IN                     ; 1        ; 1        ; 0        ; 0        ;
+; clock_div:inst|clk_div_sig ; clock_div:inst|clk_div_sig ; 64       ; 0        ; 0        ; 0        ;
++----------------------------+----------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 10    ; 10   ;
+; Unconstrained Input Port Paths  ; 63    ; 63   ;
+; Unconstrained Output Ports      ; 3     ; 3    ;
+; Unconstrained Output Port Paths ; 3     ; 3    ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Sep 24 10:31:25 2024
+Info: Command: quartus_sta Lab6 -c uart_tx
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'uart_tx.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clock_div:inst|clk_div_sig clock_div:inst|clk_div_sig
+    Info (332105): create_clock -period 1.000 -name CLK_IN CLK_IN
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -1.940
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.940       -15.744 CLK_IN 
+    Info (332119):    -1.195       -15.867 clock_div:inst|clk_div_sig 
+Info (332146): Worst-case hold slack is -2.701
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -2.701        -2.701 CLK_IN 
+    Info (332119):     0.445         0.000 clock_div:inst|clk_div_sig 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.631
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.631       -16.295 CLK_IN 
+    Info (332119):    -0.611       -21.996 clock_div:inst|clk_div_sig 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -0.156
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.156        -0.248 CLK_IN 
+    Info (332119):     0.105         0.000 clock_div:inst|clk_div_sig 
+Info (332146): Worst-case hold slack is -1.729
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.729        -1.729 CLK_IN 
+    Info (332119):     0.215         0.000 clock_div:inst|clk_div_sig 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.380
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.380       -13.380 CLK_IN 
+    Info (332119):    -0.500       -18.000 clock_div:inst|clk_div_sig 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 4540 megabytes
+    Info: Processing ended: Tue Sep 24 10:31:26 2024
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:00
+
+
